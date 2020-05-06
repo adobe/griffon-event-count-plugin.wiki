@@ -17,6 +17,7 @@ Currently the bridge provides the following methods to be registered by a plugin
 
 ```
 init
+navigateTo
 receiveEvents
 receiveSelectedEvents
 receiveSession
@@ -27,7 +28,10 @@ The plugin can register its implementation by running the following:
 ```
 window.pluginBridge.register({
   init: (settings) => {
-    // do something with settings like session name, IMS oranization ID, IMS access token, etc.
+    // do something with settings like session name, IMS organization ID, IMS access token, etc.
+  },
+  navigateTo: (path) => {
+    // do something based on the current path of the Project Griffon UI
   },
   receiveEvents: (events) => {
     // array of session events
@@ -41,14 +45,16 @@ window.pluginBridge.register({
 The bridge also exposes methods for the plugin to call into the Project Griffon UI. 
 
 ```
-selectEvents
-annotateEvent
+annotateEvent,
+navigateTo,
+selectEvents,
+sendCommand
 ```
 
 The plugin can call these APIs by implementing something like the following:
 
 ```
-window.pluginBridge.annotateEvent({ uuid: '1234567890', annotations: { analytics: debug: {} }}).then(() => {
+window.pluginBridge.annotateEvent({ uuid: '1234567890', { debug: 'success' }}).then(() => {
   console.log('Annotated Event Successfully!')
 });
 
